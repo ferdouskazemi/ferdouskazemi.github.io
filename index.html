@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferdous Kazemi</title>
+<meta name="claude:search" content="Dark, cinematic portfolio of a front-end developer. Thousands of glowing particles spell the name, then morph on scroll into a React atom, a browser window, a globe with arcs, a 3D bar chart and a code symbol. Includes a pinned horizontal project gallery with animated mini interfaces, a scroll-drawn timeline, skill marquees, magnetic buttons, a custom cursor and a small terminal.">
+<meta name="description" content="Ferdous Kazemi, front-end developer in Herat, Afghanistan. React, Next.js, TypeScript and Tailwind. Three years building interfaces for US startups.">
+<meta name="theme-color" content="#07080c">
+<link rel="preload" href="fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2307080c'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%235ce1ff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23a78bfa'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="loading">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="lname"><span>Ferdous</span><span>Kazemi</span></div>
+  <div class="lmeta"><span>Compiling interface</span><b id="lcount">0</b></div>
+  <div class="lbar"><i id="lbar"></i></div>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+<div class="cdot" id="cdot" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="logo" href="#top" data-magnetic aria-label="Ferdous Kazemi, back to top">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="6" /><ellipse cx="20" cy="20" rx="17" ry="6.5"/><ellipse cx="20" cy="20" rx="17" ry="6.5" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="6.5" transform="rotate(120 20 20)"/></svg>
+    <span>Ferdous<em>.dev</em></span>
+  </a>
+  <nav class="links" aria-label="Sections">
+    <a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#stack">Stack</a>
+  </nav>
+  <button class="qbtn" id="qBtn" type="button" title="3D quality: Auto picks what runs best on this device">3D <b>Auto</b></button>
+  <button class="qbtn" id="summaryBtn" type="button">Quick summary</button>
+  <a class="talk" href="#contact" data-magnetic><span>Let's talk</span><i aria-hidden="true"></i></a>
+</header>
+
+<div class="crumb" id="crumb" aria-hidden="true">
+  <span class="tagc">&lt;main&gt;</span><span class="sep">›</span><span class="tagc" id="crumbSec">section#hero</span>
+  <span class="prog"><i id="crumbBar"></i></span>
+</div>
+
+<main id="main">
+  <section class="hero" id="top" data-shape="0">
+    <div class="fallback-name" aria-hidden="true">Ferdous</div>
+    <div class="htext">
+      <p class="meaning"><span class="fa" lang="fa">فردوس</span><span>Ferdous means <em>paradise</em> in Persian. I build the web version: interfaces that feel calm, fast and effortless.</span></p>
+      <h1 class="hname" data-split>Ferdous<br>Kazemi</h1>
+      <p class="hrole" data-split>Front-end developer <span class="grad">&amp; UI engineer</span></p>
+      <p class="hlede">I design in Figma and ship in React and Next.js. Three years with US startups, working from Herat, Afghanistan.</p>
+      <div class="hcta">
+        <a class="mailbtn" href="#work" data-magnetic>Explore the work</a>
+        <button class="ghost" type="button" id="heroSummary" data-magnetic>Quick summary</button>
+      </div>
+      <div class="hmeta">
+        <span><i class="live"></i>Open to remote roles</span>
+        <span>React · Next.js · TypeScript · Tailwind</span>
+      </div>
+    </div>
+    <p class="pcap" aria-hidden="true">24,000 particles · move your cursor</p>
+    <div class="scrollcue" aria-hidden="true"><span>Scroll</span><i></i></div>
+  </section>
+
+  <section class="about band" id="about" data-shape="1" aria-labelledby="aboutH">
+    <div class="wrap about-in">
+      <p class="eyebrow" id="aboutH">About</p>
+      <p class="statement" data-scrub>I turn ideas into interfaces people enjoy using. At Inolitix and True Tale I built dashboards, data visualisations, sign-in flows and full marketing sites, designing the UI and UX first and then writing it in clean, fast code.</p>
+      <div class="arow">
+      <figure class="photo" data-cursor="Hi!">
+        <img src="img/ferdous.jpg" alt="Portrait of Ferdous Kazemi in a dark suit and tie" width="440" height="600" loading="lazy">
+        <figcaption>Ferdous Kazemi · Herat</figcaption>
+      </figure>
+      <ul class="stats">
+        <li><b data-count="3" data-suffix="+">3+</b><span>years with US startups</span></li>
+        <li><b data-count="7">7</b><span>featured products</span></li>
+        <li><b data-count="4">4</b><span>teams, often in parallel</span></li>
+      </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="journey" id="work" data-shape="3" aria-labelledby="workH">
+    <div class="jpin">
+      <canvas id="globe" aria-hidden="true"></canvas>
+      <div class="jleft">
+        <div class="jhud">
+          <h2 id="workH">Selected work</h2>
+          <p class="jsub">Scroll to fly the route. Every stop is a place I have built for, all from Herat.</p>
+          <div class="route" aria-hidden="true"><i id="routeFill"></i><span>Herat</span><span>California</span><span>Los Angeles</span><span>New Jersey</span><span>Herat</span></div>
+          <p class="jstat"><span id="jstatus">Ready for take-off in Herat</span><span class="km"><b id="jkm">0</b> km flown</span></p>
+        </div>
+        <div class="jcards" id="jcards">
+        <div class="stop" data-i="0">
+          <div class="shd"><span class="sno">Stop 1 of 5</span><h3>Herat, Afghanistan</h3><p class="sorg"><b>34.35° N · 62.20° E</b> · 2018 – 2022</p><p class="srole">Where it starts</p></div>
+          <p class="sdesc">B.Sc. in Computer Science, software engineering, at Herat University. In 2022 I started building for US startups, fully remote, from right here.</p>
+          <div class="jps">
+
+          </div>
+        </div>
+        <div class="stop" data-i="1">
+          <div class="shd"><span class="sno">Stop 2 of 5</span><h3>California, US</h3><p class="sorg"><b>INOLITIX</b> · Aug 2022 – now</p><p class="srole">Part-time front-end developer, UI and UX</p></div>
+          
+          <div class="jps">
+          <article class="jp" data-cursor="Look">
+            <div class="thumb"><div class="screen s-viz" aria-hidden="true">
+            <div class="donut"><svg viewBox="0 0 42 42"><circle r="15.9" cx="21" cy="21" class="d1"/><circle r="15.9" cx="21" cy="21" class="d2"/><circle r="15.9" cx="21" cy="21" class="d3"/></svg></div>
+            <div class="vbars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <svg class="vline" viewBox="0 0 300 70" preserveAspectRatio="none"><path d="M0 60 C30 50 50 20 80 30 S130 60 160 35 S220 5 250 20 S290 10 300 8"/></svg>
+            <div class="vgrid"></div>
+          </div></div>
+            <div class="jpm"><span class="who">INOLITIX</span><h4>MSN Forensics</h4><p>Official website plus 3D and Chart.js visualisations that make dense forensic data readable.</p><ul class="tags"><li>Next.js</li><li>Chart.js</li><li>3D</li><li>Mapbox</li></ul></div>
+          </article>
+          <article class="jp" data-cursor="Look">
+            <div class="thumb"><div class="screen s-erp" aria-hidden="true">
+            <div class="etabs"><i></i><i></i><i></i><i></i></div>
+            <div class="kpis"><span><b></b></span><span><b></b></span><span><b></b></span></div>
+            <div class="etable"><i></i><i></i><i></i><i></i><i></i></div>
+          </div></div>
+            <div class="jpm"><span class="who">INV web client</span><h4>EZForensic</h4><p>Front-end of the INV web client: data-heavy screens, tables and dashboards teams use every day.</p><ul class="tags"><li>React</li><li>TypeScript</li><li>Redux</li></ul></div>
+          </article>
+          </div>
+        </div>
+        <div class="stop" data-i="2">
+          <div class="shd"><span class="sno">Stop 3 of 5</span><h3>Los Angeles, US</h3><p class="sorg"><b>True Tale</b> · Aug 2022 – Jul 2024</p><p class="srole">Front-end developer, WordPress designer</p></div>
+          
+          <div class="jps">
+          <article class="jp" data-cursor="Look">
+            <div class="thumb"><div class="screen s-site" aria-hidden="true">
+            <div class="snav"><i></i><i></i><i></i></div>
+            <div class="shero"><b class="type">Smarter tags for your brand</b><span class="sbtn"></span></div>
+            <div class="seo"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle cx="18" cy="18" r="15" class="fill"/></svg><span>SEO</span></div>
+          </div></div>
+            <div class="jpm"><span class="who">True Tale</span><h4><a href="https://taglet.io" target="_blank" rel="noopener">taglet.io</a></h4><p>Official WordPress website with stronger SEO, wired to HubSpot, Hotjar and Google Analytics.</p><ul class="tags"><li>WordPress</li><li>SEO</li><li>GTM</li><li>HubSpot</li></ul></div>
+          </article>
+          </div>
+        </div>
+        <div class="stop" data-i="3">
+          <div class="shd"><span class="sno">Stop 4 of 5</span><h3>Howell, New Jersey, US</h3><p class="sorg"><b>M&amp;M Legacy Home Improvement</b></p><p class="srole">Website and local SEO</p></div>
+          
+          <div class="jps">
+          <article class="jp" data-cursor="Look">
+            <div class="thumb"><div class="screen s-mm" aria-hidden="true">
+            <div class="mmmap"><i style="--x:30%;--y:40%"></i><i style="--x:52%;--y:28%"></i><i style="--x:64%;--y:58%"></i><i style="--x:40%;--y:70%"></i><i style="--x:76%;--y:36%"></i><i style="--x:22%;--y:62%"></i></div>
+            <svg class="mmrank" viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M0 55 L20 50 L40 44 L60 34 L80 26 L100 14 L120 6"/></svg>
+            <span class="mmtag">Howell, NJ</span>
+          </div></div>
+            <div class="jpm"><span class="who">Home improvement</span><h4><a href="https://mmlegacyimprovement.com/" target="_blank" rel="noopener">M&amp;M Legacy</a></h4><p>WordPress site for a Howell, NJ contractor, with 31 local service-area pages, a blog and a long SEO clean-up.</p><ul class="tags"><li>WordPress</li><li>Local SEO</li><li>Yoast</li></ul></div>
+          </article>
+          </div>
+        </div>
+        <div class="stop" data-i="4">
+          <div class="shd"><span class="sno">Stop 5 of 5</span><h3>Back in Herat</h3><p class="sorg"><b>Built from home</b></p><p class="srole">Products for Afghanistan and remote clients</p></div>
+          
+          <div class="jps">
+          <article class="jp" data-cursor="Look">
+            <div class="thumb"><div class="screen s-saf" aria-hidden="true">
+            <div class="sfhead"><span class="sflogo">زعفران هرات</span><span class="sfcart"><b>۲</b></span></div>
+            <div class="sfrow"><i><em></em><u>افزودن به سبد</u></i><i><em></em><u>افزودن به سبد</u></i><i><em></em><u>افزودن به سبد</u></i></div>
+            <div class="sfnav"><i></i><i></i><i class="c"></i><i></i><i></i></div>
+          </div></div>
+            <div class="jpm"><span class="who">E-commerce · Persian, right to left</span><h4><a href="https://heratsaffron.af/" target="_blank" rel="noopener">Herat Saffron</a></h4><p>Mobile-first WooCommerce saffron shop: swipeable rows, big add-to-cart, floating nav, two-step checkout with a map.</p><ul class="tags"><li>WooCommerce</li><li>RTL</li><li>Mobile UX</li></ul></div>
+          </article>
+          <article class="jp" data-cursor="Look">
+            <div class="thumb"><div class="screen s-raha" aria-hidden="true">
+            <div class="rlogo">Rahanet</div>
+            <div class="rgrid"><i></i><i></i><i></i></div>
+          </div></div>
+            <div class="jpm"><span class="who">Rahanet</span><h4>Rahanet</h4><p>Design and front-end development for the Rahanet web brand.</p><ul class="tags"><li>UI and UX</li><li>Front-end</li></ul></div>
+          </article>
+          <article class="jp" data-cursor="Look">
+            <div class="thumb"><div class="screen s-hub" aria-hidden="true">
+            <div class="mods"><i></i><i></i><i></i><i></i></div>
+            <div class="clients"><span>Baierl &amp; Partners</span><span>Antson</span><span>LegacyLift</span><span>TSEBA</span><span>Sustainet</span></div>
+          </div></div>
+            <div class="jpm"><span class="who">JAPCO Solutions</span><h4>Five HubSpot CMS sites</h4><p>Templates and custom modules for Baierl &amp; Partners, Antson, LegacyLift, TSEBA and Sustainet.</p><ul class="tags"><li>HubL</li><li>Modules</li></ul></div>
+          </article>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="exp band" id="experience" data-shape="2" aria-labelledby="expH">
+    <div class="wrap">
+      <h2 id="expH" data-split>Experience</h2>
+      <p class="sub">Four teams since 2022, often at the same time, all remote from Herat.</p>
+      <ol class="timeline" id="timeline">
+        <li class="line" aria-hidden="true"><i id="tlFill"></i></li>
+        <li class="role">
+          <time>Aug 2022 – now</time>
+          <h3>INOLITIX <span>California, US</span></h3>
+          <p class="pos">Part-time front-end developer, UI and UX, WordPress designer</p>
+          <ul><li>Built the official website for MSN Forensics.</li><li>Turned data into 3D and Chart.js visualisations.</li><li>Designed UI and UX, then implemented it in code.</li><li>Supports the other developers on the team.</li></ul>
+          <p class="tech">TypeScript · React · Next.js · Redux · Figma · 3D · Mapbox · WordPress · Plaid · QuickBooks</p>
+        </li>
+        <li class="role">
+          <time>Aug 2022 – Jul 2024</time>
+          <h3>True Tale <span>Los Angeles, US</span></h3>
+          <p class="pos">Front-end developer, WordPress designer</p>
+          <ul><li>Built taglet.io on WordPress and improved its SEO.</li><li>Shipped dashboard, user management, auth and profile settings.</li><li>Integrated HubSpot, Hotjar and Google Analytics.</li><li>Contributed to expoprint.io and built p.torranceherniacenter.com.</li></ul>
+          <p class="tech">TypeScript · React · Next.js · Bootstrap · WordPress · GTM · HubSpot · Hotjar · email templates · testing</p>
+        </li>
+        <li class="role">
+          <time>Nov 2023 – Jul 2024</time>
+          <h3>JAPCO Solutions <span>Software outsourcing</span></h3>
+          <p class="pos">HubSpot CMS developer</p>
+          <ul><li>Templates and custom modules for five client websites.</li></ul>
+          <p class="tech">HubL · modules and themes · HTML · CSS · form builder</p>
+        </li>
+        <li class="role">
+          <time>2024</time>
+          <h3>100ninemarketing <span>Freelance</span></h3>
+          <p class="pos">WordPress and Shopify developer</p>
+          <ul><li>Built NextGenSupplement on Shopify.</li></ul>
+          <p class="tech">Shopify themes · Liquid · theme editor · CSS</p>
+        </li>
+        <li class="role edu">
+          <time>2018 – 2022</time>
+          <h3>Herat University</h3>
+          <p class="pos">B.Sc. Computer Science, software engineering</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="stack band" id="stack" data-shape="4" aria-labelledby="stackH">
+    <div class="wrap">
+      <h2 id="stackH" data-split>The toolkit</h2>
+    </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="mrow" data-dir="1"><span>React</span><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>shadcn/ui</span><span>Motion</span><span>Redux</span><span>Figma</span></div>
+      <div class="mrow" data-dir="-1"><span>WordPress</span><span>HubSpot CMS</span><span>Shopify</span><span>Chart.js</span><span>Mapbox</span><span>3D</span><span>MySQL</span><span>Azure</span></div>
+    </div>
+    <div class="wrap kits">
+      <article class="kit"><h3>Build</h3><ul><li>TypeScript</li><li>JavaScript</li><li>React</li><li>Next.js</li><li>Redux</li><li>HTML</li><li>CSS</li></ul></article>
+      <article class="kit"><h3>Design</h3><ul><li>Figma</li><li>Tailwind CSS</li><li>shadcn/ui</li><li>Motion</li><li>UI and UX</li></ul></article>
+      <article class="kit"><h3>Platforms</h3><ul><li>WordPress</li><li>HubSpot CMS</li><li>Shopify and Liquid</li><li>MySQL</li><li>Azure</li><li>GitHub Actions</li></ul></article>
+      <article class="kit"><h3>Data and growth</h3><ul><li>Chart.js</li><li>3D</li><li>Mapbox</li><li>SEO</li><li>GTM</li><li>Analytics</li><li>Hotjar</li><li>HubSpot</li></ul></article>
+      <article class="kit x"><h3>AI-centred workflow</h3><p>Uses Claude, ChatGPT, Grok, Qwen and DeepSeek to move faster, automate tasks and solve hard problems.</p></article>
+      <article class="kit x"><h3>Chrome extensions</h3><p>Custom extensions that streamline workflows and remove repetitive work.</p></article>
+      <article class="kit x"><h3>User scripts</h3><p>Tampermonkey and Greasemonkey scripts that reshape pages, extract data and automate daily tasks.</p></article>
+      <article class="kit x"><h3>How I work</h3><p>Agile teams, Git and GitHub, Microsoft Teams, and clear written communication across time zones.</p></article>
+    </div>
+  </section>
+
+  <section class="contact band" id="contact" data-shape="5" aria-labelledby="contactH">
+    <div class="wrap cgrid">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2 id="contactH" class="big" data-split>Let's build<br>what's <span class="grad">next.</span></h2>
+        <p class="csub">Open to front-end roles and freelance projects with remote teams.</p>
+        <div class="cbtns">
+          <a class="mailbtn" href="mailto:ferdouskazemi1000@gmail.com" data-magnetic data-cursor="Write"><span>ferdouskazemi1000@gmail.com</span></a>
+          <button class="ghost" type="button" id="copyMail" data-magnetic>Copy email</button>
+          <a class="ghost" href="https://www.linkedin.com/in/ferdous-kazemi/" target="_blank" rel="noopener" data-magnetic>LinkedIn ↗</a>
+        </div>
+      </div>
+      <div class="term" id="term">
+        <div class="tbar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>ferdous@herat ~ zsh</span></div>
+        <div class="tout" id="tout" aria-live="polite"></div>
+        <form class="tin" id="tform" autocomplete="off"><span aria-hidden="true">❯</span><input id="tinput" aria-label="Terminal command" spellcheck="false" placeholder="type help"></form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Ferdous Kazemi</span>
+  <span id="perf">Hand-coded WebGL, canvas, GSAP and plain JavaScript.</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+<div class="summary" id="summary" hidden>
+  <div class="sbox" role="dialog" aria-modal="true" aria-labelledby="sumH">
+    <div class="sbar"><span>Quick summary</span><div><button type="button" id="sumCopy">Copy</button><button type="button" id="sumClose" aria-label="Close summary">Close ✕</button></div></div>
+    <div class="sbody" id="sumBody">
+      <div class="shead"><img src="img/ferdous.jpg" alt="" width="88" height="120"><div><h2 id="sumH">Ferdous Kazemi</h2><p>Mid-level front-end developer · Herat, Afghanistan · remote</p><p><a href="mailto:ferdouskazemi1000@gmail.com">ferdouskazemi1000@gmail.com</a> · <a href="https://www.linkedin.com/in/ferdous-kazemi/" target="_blank" rel="noopener">LinkedIn</a></p></div></div>
+      <p>3+ years building React and Next.js interfaces for US startups. Designs the UI and UX, then ships it in fast, clean code.</p>
+      <h3>Featured work</h3>
+      <ul><li><b>MSN Forensics</b>: official website plus 3D and Chart.js data visualisation (INOLITIX)</li><li><b>EZForensic</b>: front-end of the INV web client</li><li><b>Herat Saffron</b>: mobile-first WooCommerce shop in Persian (heratsaffron.af)</li><li><b>M&amp;M Legacy</b>: WordPress site and local SEO for a New Jersey contractor</li><li><b>Rahanet</b>: design and front-end</li><li><b>JAPCO Solutions</b>: five HubSpot CMS sites with custom modules</li><li><b>taglet.io</b>: WordPress site, SEO and analytics (True Tale)</li></ul>
+      <h3>Experience</h3>
+      <ul><li><b>INOLITIX</b>, front-end developer, UI and UX · Aug 2022 – now</li><li><b>True Tale</b>, front-end developer · Aug 2022 – Jul 2024</li><li><b>JAPCO Solutions</b>, HubSpot CMS developer · Nov 2023 – Jul 2024</li><li><b>100ninemarketing</b>, WordPress and Shopify developer · 2024</li><li><b>Herat University</b>, B.Sc. Computer Science · 2018 – 2022</li></ul>
+      <h3>Skills</h3>
+      <p>TypeScript, JavaScript, React, Next.js, Redux, Tailwind CSS, shadcn/ui, Motion, Figma, WordPress, HubSpot CMS, Shopify, MySQL, Chart.js, Mapbox, 3D, Azure, GitHub Actions, SEO, GTM, Analytics, Hotjar</p>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/land.js"></script>
+<script src="js/journey.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
