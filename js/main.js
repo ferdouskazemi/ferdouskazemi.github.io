@@ -51,7 +51,7 @@ const S = { from: 6, to: 0, mix: 0, time: 0, size: 2, yaw: 0, pitch: 0, scale: 1
 const mouse = { x: 9, y: 9, tx: 9, ty: 9, px: 0, py: 0, ax: 0, ay: 0 };
 let intro = calm ? 2 : 0;
 
-const QUALITY = { fast: { n: 9000, dpr: 1, label: 'Fast' }, auto: { n: mobile ? 14000 : 24000, dpr: 1.75, label: 'Auto' }, high: { n: mobile ? 22000 : 40000, dpr: 2, label: 'High' } };
+const QUALITY = { fast: { n: 8000, dpr: 1, label: 'Fast' }, auto: { n: mobile ? 11000 : 18000, dpr: 1.5, label: 'Auto' }, high: { n: mobile ? 20000 : 36000, dpr: 2, label: 'High' } };
 let quality = 'auto', portraitImg = null;
 try { quality = localStorage.getItem('fk-quality') || 'auto'; } catch (e) {}
 if (!QUALITY[quality]) quality = 'auto';
@@ -117,6 +117,8 @@ function frame() {
   S.pitch += -mouse.py * (0.06 + 0.12 * spin);
   mouse.x += (mouse.tx - mouse.x) * 0.15; mouse.y += (mouse.ty - mouse.y) * 0.15;
   S.mx = mouse.x; S.my = mouse.y;
+  if (S.alpha < 0.01) { if (!S.cleared) { field.draw(S); S.cleared = true; } return; }
+  S.cleared = false;
   field.draw(S);
 }
 
@@ -219,20 +221,16 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
 /* ---------- loader + intro ---------- */
 async function boot() {
   const count = $('#lcount'), bar = $('#lbar');
-  const fonts = document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]) : Promise.resolve();
-  let shown = 0, target = 30;
-  const tick = setInterval(() => {
-    shown += Math.max(1, (target - shown) * 0.12);
-    if (shown > target) shown = target;
-    count.textContent = Math.round(shown); bar.style.width = shown + '%';
-  }, 30);
+  const set = v => { count.textContent = v; bar.style.width = v + '%'; };
+  set(15);
+  const fonts = document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 900))]) : Promise.resolve();
   const img = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = 'img/portrait-density.png'; });
-  await fonts; target = 70;
+  set(55);
+  await fonts; set(80);
+  await new Promise(r => requestAnimationFrame(r));
   const ok = buildField(img);
   if (!ok) document.documentElement.classList.add('no-gl');
-  target = 100;
-  await new Promise(r => { const c = setInterval(() => { if (shown >= 99.5) { clearInterval(c); r(); } }, 40); });
-  clearInterval(tick); count.textContent = '100'; bar.style.width = '100%';
+  set(100);
   if (hasGsap) gsap.ticker.add(frame); else (function loop() { frame(); requestAnimationFrame(loop); })();
   reveal();
 }
@@ -240,15 +238,17 @@ async function boot() {
 function reveal() {
   document.body.classList.remove('loading');
   if (!hasGsap || calm) { $('#loader').remove(); intro = 2; afterIntro(); return; }
-  const tl = gsap.timeline({ onComplete: () => { $('#loader').remove(); afterIntro(); } });
-  tl.to('.lname span', { yPercent: -110, duration: .8, stagger: .08, ease: 'expo.in' })
-    .to('.lmeta, .lbar', { opacity: 0, duration: .3 }, '<')
-    .to('#loader', { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut' }, '-=.2')
-    .to({ v: 0 }, { v: 1, duration: 1.2, ease: 'power2.inOut', onUpdate() { intro = this.targets()[0].v; } }, '-=.8')
-    .to({ v: 1 }, { v: 2, duration: 2.2, ease: 'power3.inOut', onUpdate() { intro = this.targets()[0].v; } }, '+=.2')
-    .from('.hero [data-split] .w > span', { yPercent: 120, rotate: 6, duration: 1.2, stagger: .06, ease: 'expo.out' }, '-=2.2')
-    .from('.meaning, .hlede, .hmeta, .scrollcue', { y: 30, opacity: 0, duration: 1, stagger: .1, ease: 'expo.out' }, '-=1.6')
-    .from('.nav', { yPercent: -100, opacity: 0, duration: 1, ease: 'expo.out' }, '-=1.4');
+  if (lenis) lenis.start();
+  $('#crumb').classList.add('show');
+  const tl = gsap.timeline({ onComplete: afterIntro });
+  tl.to('.lname span', { yPercent: -110, duration: .45, stagger: .05, ease: 'power3.in' })
+    .to('.lmeta, .lbar', { opacity: 0, duration: .2 }, '<')
+    .to('#loader', { clipPath: 'inset(0 0 100% 0)', duration: .6, ease: 'expo.inOut', onComplete: () => $('#loader').remove() }, '-=.15')
+    .to({ v: 0 }, { v: 1, duration: .8, ease: 'power2.inOut', onUpdate() { intro = this.targets()[0].v; } }, '-=.5')
+    .to({ v: 1 }, { v: 2, duration: 1.5, ease: 'power3.inOut', onUpdate() { intro = this.targets()[0].v; } }, '+=.1')
+    .from('.hero [data-split] .w > span', { yPercent: 120, rotate: 6, duration: 1, stagger: .05, ease: 'expo.out' }, 0.5)
+    .from('.meaning, .hcta, .hlede, .hmeta, .scrollcue', { y: 24, opacity: 0, duration: .8, stagger: .07, ease: 'expo.out' }, 0.7)
+    .from('.nav', { yPercent: -100, opacity: 0, duration: .8, ease: 'expo.out' }, 0.6);
 }
 
 function afterIntro() {
@@ -383,7 +383,7 @@ const cmds = {
 let introDone = false;
 async function termIntro() {
   if (introDone) return; introDone = true;
-  const lines = [['npx hello-ferdous', 'cmd'], ['✔ Loaded 3+ years of front-end work'], ['✔ React · Next.js · TypeScript ready'], ['✔ Open to remote roles and freelance'], ['Type <b>help</b> to explore.']];
+  const lines = [['npx hello-ferdous', 'cmd'], ['✔ Loaded 6+ years of front-end work'], ['✔ React · Next.js · TypeScript ready'], ['✔ Open to remote roles and freelance'], ['Type <b>help</b> to explore.']];
   for (const [txt, cls] of lines) {
     if (cls === 'cmd' && !calm) {
       const p = say('', 'cmd');

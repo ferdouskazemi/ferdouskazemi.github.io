@@ -26,7 +26,7 @@ window.Journey = (function () {
     let w = 0, h = 0, dpr = 1, cx = 0, cy = 0, R = 100;
     let camLat = S[0].lat * 0.6, camLon = S[0].lon, progress = 0, time = 0;
     function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       w = canvas.clientWidth; h = canvas.clientHeight;
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -74,10 +74,8 @@ window.Journey = (function () {
     }
     function drawPlane(x, y, ang, s) {
       g.save(); g.translate(x, y); g.rotate(ang); g.scale(s, s);
-      g.shadowColor = 'rgba(92,225,255,.8)'; g.shadowBlur = 18;
-      g.fillStyle = '#f3f1ec';
+            g.fillStyle = '#f3f1ec';
       g.beginPath(); g.moveTo(14, 0); g.lineTo(-10, -9); g.lineTo(-5, 0); g.lineTo(-10, 9); g.closePath(); g.fill();
-      g.shadowBlur = 0;
       g.fillStyle = '#a78bfa';
       g.beginPath(); g.moveTo(14, 0); g.lineTo(-5, 0); g.lineTo(-10, 9); g.closePath(); g.fill();
       g.restore();
@@ -101,29 +99,29 @@ window.Journey = (function () {
       body.addColorStop(0, '#16203a'); body.addColorStop(1, '#090b13');
       g.fillStyle = body; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill();
       g.strokeStyle = 'rgba(92,225,255,.35)'; g.lineWidth = 1; g.setLineDash([]); g.stroke();
-      // land dots, brighter toward the viewer
-      const ds = Math.max(1.2, R / 150);
-      for (let b = 0; b < 4; b++) {
-        g.fillStyle = ['rgba(120,150,200,.18)', 'rgba(130,180,230,.35)', 'rgba(140,210,250,.55)', 'rgba(170,230,255,.8)'][b];
-        g.beginPath();
-        for (let i = 0; i < land.length; i++) {
-          const p = proj(land[i]);
-          if (p.z <= 0) continue;
-          const band = p.z < 0.25 ? 0 : p.z < 0.5 ? 1 : p.z < 0.78 ? 2 : 3;
-          if (band !== b) continue;
-          g.rect(p.x - ds / 2, p.y - ds / 2, ds, ds);
-        }
-        g.fill();
+      // land dots, brighter toward the viewer: one projection pass, four batched fills
+      const ds = Math.max(1.2, R / 150), half = ds / 2;
+      const paths = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];
+      const ca = cy1, sa = sy1, cb = cp1, sb = sp1;
+      for (let i = 0; i < land.length; i++) {
+        const v = land[i];
+        const z1 = -v[0] * sa + v[2] * ca, z2 = v[1] * sb + z1 * cb;
+        if (z2 <= 0) continue;
+        const x1 = v[0] * ca + v[2] * sa, y2 = v[1] * cb - z1 * sb;
+        paths[z2 < 0.25 ? 0 : z2 < 0.5 ? 1 : z2 < 0.78 ? 2 : 3].rect(cx + x1 * R - half, cy - y2 * R - half, ds, ds);
       }
+      ['rgba(120,150,200,.18)', 'rgba(130,180,230,.35)', 'rgba(140,210,250,.55)', 'rgba(170,230,255,.8)'].forEach((c, b) => { g.fillStyle = c; g.fill(paths[b]); });
       // planned route, dashed
       g.lineWidth = 1.2; g.strokeStyle = 'rgba(243,241,236,.28)';
       for (let k = 0; k < S.length - 1; k++) strokeArc(arcPoints(k, 1), [4, 6]);
       // flown route, glowing
       const grad = g.createLinearGradient(cx - R, cy, cx + R, cy);
       grad.addColorStop(0, '#5ce1ff'); grad.addColorStop(1, '#a78bfa');
-      g.strokeStyle = grad; g.lineWidth = 2.4; g.shadowColor = 'rgba(92,225,255,.7)'; g.shadowBlur = 10;
+      g.strokeStyle = 'rgba(92,225,255,.18)'; g.lineWidth = 7;
       for (let k = 0; k <= P.k; k++) strokeArc(arcPoints(k, k < P.k ? 1 : P.f));
-      g.shadowBlur = 0; g.setLineDash([]);
+      g.strokeStyle = grad; g.lineWidth = 2.4;
+      for (let k = 0; k <= P.k; k++) strokeArc(arcPoints(k, k < P.k ? 1 : P.f));
+      g.setLineDash([]);
       // stops
       g.font = '600 12px Inter, system-ui, sans-serif'; g.textBaseline = 'middle';
       S.forEach((s, i) => {
