@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-const EMAIL = 'ferdouskazemi1000@gmail.com', LINKEDIN = 'https://www.linkedin.com/in/ferdous-kazemi/';
+const EMAIL = 'ferdouskazemi1000@gmail.com', LINKEDIN = 'https://www.linkedin.com/in/ferdous-kazemi/', GITHUB = 'https://github.com/ferdouskazemi';
 const hasGsap = !!window.gsap;
 if (hasGsap) gsap.registerPlugin(ScrollTrigger);
 
@@ -205,6 +205,7 @@ function setJourney(p) {
 let lenis = null;
 if (!calm && window.Lenis && hasGsap) {
   lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+  window.__lenis = lenis;
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -282,6 +283,7 @@ function scrollFx() {
       onUpdate: s => setJourney(s.progress * (legs + 0.45)),
     });
   }
+  if (window.Freelance) Freelance.pin();
   // timeline draws itself
   gsap.to('#tlFill', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#timeline', start: 'top 70%', end: 'bottom 70%', scrub: true } });
   $$('.timeline .role').forEach(r => {
@@ -367,7 +369,7 @@ $$('.kit').forEach(k => k.addEventListener('pointermove', e => {
 const tout = $('#tout'), tin = $('#tinput');
 const say = (html, cls) => { const p = document.createElement('p'); if (cls) p.className = cls; p.innerHTML = html; tout.append(p); tout.scrollTop = tout.scrollHeight; return p; };
 const cmds = {
-  help: () => 'Try: <b>about</b> <b>skills</b> <b>experience</b> <b>work</b> <b>contact</b> <b>email</b> <b>linkedin</b> <b>clear</b>',
+  help: () => 'Try: <b>about</b> <b>skills</b> <b>experience</b> <b>work</b> <b>contact</b> <b>email</b> <b>linkedin</b> <b>github</b> <b>clear</b>',
   about: () => 'Ferdous Kazemi. Mid-level front-end developer in Herat, Afghanistan.\nDesigns the UI and UX, then builds it in React and Next.js.',
   skills: () => 'TypeScript  JavaScript  React  Next.js  Redux\nTailwind  shadcn/ui  Motion  Figma\nWordPress  HubSpot CMS  Shopify  MySQL  Azure',
   experience: () => 'INOLITIX          Aug 2022 – now\nTrue Tale         Aug 2022 – Jul 2024\nJAPCO Solutions   Nov 2023 – Jul 2024\n100ninemarketing  2024',
@@ -375,6 +377,7 @@ const cmds = {
   contact: () => `Email     <a href="mailto:${EMAIL}">${EMAIL}</a>\nLinkedIn  <a href="${LINKEDIN}" target="_blank" rel="noopener">ferdous-kazemi</a>`,
   email: () => { copy(EMAIL, 'Email'); return EMAIL + '  (copied)'; },
   linkedin: () => `<a href="${LINKEDIN}" target="_blank" rel="noopener">${LINKEDIN}</a>`,
+  github: () => { const t = document.getElementById('ghAll'); return `${t && +t.dataset.v ? (+t.dataset.v).toLocaleString('en-US') + ' contributions · ' : ''}<a href="${GITHUB}" target="_blank" rel="noopener">${GITHUB}</a>`; },
   whoami: () => 'a visitor with very good taste',
   ls: () => 'about/  work/  experience/  stack/  contact/',
   sudo: () => 'Access granted. Email Ferdous and make the offer.',
